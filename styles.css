@@ -85,10 +85,11 @@ h3{
     margin-left: -20px;
 }
 
-/* Tablet */
+/*tablet/smaller than desktop but bigger than mobile*/
 @media (max-width: 1024px) {
     body {
         padding: 24px 28px 48px;
+        overflow-x: hidden;
     }
 
     nav .links {
@@ -99,13 +100,38 @@ h3{
         margin-bottom: 24px;
     }
 
+    .title,
     .intro,
     .self-status {
+        position: static;
         max-width: 100%;
+    }
+
+    .intro {
+        margin-top: 8px;
+    }
+
+    .self-status {
+        margin-top: 28px;
+    }
+
+    .status-bar {
+        flex-wrap: wrap;
+        margin-left: 0;
+        padding-left: 0;
+        gap: 12px;
+    }
+
+    .focus-list {
+        margin-left: 0;
+    }
+
+    .focus-list ul {
+        padding-left: 18px;
     }
 }
 
-/* Phone */
+/*mobile view*/
 @media (max-width: 640px) {
     body {
         padding: 18px 16px 40px;
