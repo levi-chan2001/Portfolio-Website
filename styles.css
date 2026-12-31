@@ -84,3 +84,43 @@ h3{
     font-family: Space Grotesk;
     margin-left: -20px;
 }
+
+/* Tablet */
+@media (max-width: 1024px) {
+    body {
+        padding: 24px 28px 48px;
+    }
+
+    nav .links {
+        position: static;
+        transform: none;
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+    }
+
+    .intro,
+    .self-status {
+        max-width: 100%;
+    }
+}
+
+/* Phone */
+@media (max-width: 640px) {
+    body {
+        padding: 18px 16px 40px;
+    }
+
+    nav .links {
+        gap: 8px;
+    }
+
+    nav a {
+        padding: 8px 14px;
+        font-size: 14px;
+    }
+
+    h2 {
+        font-size: 34px;
+    }
+}
