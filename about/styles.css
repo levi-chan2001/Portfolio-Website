@@ -125,6 +125,10 @@ footer p {
     }
 
     header {
+        position: static;
+        top: auto;
+        left: auto;
+        transform: none;
         display: block;
         padding: 0;
         margin-bottom: 24px;
@@ -134,6 +138,10 @@ footer p {
         flex-direction: row;
         flex-wrap: wrap;
         gap: 8px;
+    }
+
+    nav .links li {
+        max-width: 100%;
     }
 
     .Education {
@@ -151,7 +159,6 @@ footer p {
     }
 }
 
-
 @media (max-width: 640px) {
     body {
         padding: 18px 16px 36px;
@@ -160,9 +167,11 @@ footer p {
     nav a {
         padding: 8px 14px;
         font-size: 14px;
+        white-space: normal;
     }
 
     .cards {
         grid-template-columns: 1fr;
     }
 }
+

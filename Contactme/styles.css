@@ -128,19 +128,28 @@ footer p {
 @media (max-width: 1024px) {
     body {
         display: block;
-        padding: 24px;
+        padding: 24px 28px 40px;
         overflow-x: hidden;
     }
 
     header {
+        position: static;
+        top: auto;
+        left: auto;
+        transform: none;
         display: block;
-        padding: 0 0 24px;
+        padding: 0;
+        margin-bottom: 24px;
     }
 
     nav .links {
         flex-direction: row;
         flex-wrap: wrap;
         gap: 8px;
+    }
+
+    nav .links li {
+        max-width: 100%;
     }
 
     .contact {
@@ -156,12 +165,13 @@ footer p {
 
 @media (max-width: 640px) {
     body {
-        padding: 16px;
+        padding: 18px 16px 36px;
     }
 
     nav a {
         padding: 8px 14px;
         font-size: 14px;
+        white-space: normal;
     }
 
     .contact2 h2 {
@@ -172,3 +182,4 @@ footer p {
         grid-template-columns: 1fr;
     }
 }
+
