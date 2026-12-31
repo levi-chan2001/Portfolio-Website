@@ -1,3 +1,168 @@
-body{
-    background-color:pink;
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    background-color: #201f1f;
+    color: #ffffffe4;
+    font-family: 'Inter', sans-serif;
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+        "nav main"
+        "footer footer";
+    min-height: 100vh;
+}
+
+h1, h2, h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    margin-top: 0;
+}
+
+
+header {
+    position: fixed;
+    top: 50%;
+    left: 24px;
+    transform: translateY(-50%);
+    z-index: 100;
+}
+
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav .links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+nav a {
+    text-decoration: none;
+    color: rgba(231, 226, 226, 0.877);
+    display: block;
+    border-radius: 10px;
+    padding: 10px 18px;
+    background: lch(6.87% 0.48 19.16);
+    white-space: nowrap;
+}
+
+nav a:hover {
+    color: #1500ff;
+}
+
+
+.Education {
+    grid-area: main;
+    display: flex;
+    align-items: center;
+    padding: 40px 60px 40px 40px;
+}
+
+.cards {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.education,
+.career,
+.hobbies,
+.experience,
+.brand,
+.recommandation {
+    background: #141414;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 20px;
+    color: #ffffffe4;
+    font-family: 'Inter', sans-serif;
+}
+
+.cards ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    margin: 12px 0 0;
+    padding-left: 18px;
+}
+
+
+footer {
+    grid-area: footer;
+    margin-top: 48px;
+    padding: 20px 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: #a3a3a3;
+    font-size: 14px;
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+}
+
+
+@media (max-width: 1024px) {
+    body {
+        display: block;
+        min-height: auto;
+        padding: 24px 28px 40px;
+        overflow-x: hidden;
+    }
+
+    header {
+        display: block;
+        padding: 0;
+        margin-bottom: 24px;
+    }
+
+    nav .links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .Education {
+        display: block;
+        padding: 0;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    footer {
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
+
+
+@media (max-width: 640px) {
+    body {
+        padding: 18px 16px 36px;
+    }
+
+    nav a {
+        padding: 8px 14px;
+        font-size: 14px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
 }

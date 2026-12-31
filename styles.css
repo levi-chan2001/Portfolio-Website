@@ -1,114 +1,187 @@
-body{
-    background-color:#201f1f;
-    font-family: 'Inter', sans-serif;
+* {
+    box-sizing: border-box;
 }
-h1, h2, h3{
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    background-color: #201f1f;
+    color: #ffffffe4;
+    font-family: 'Inter', sans-serif;
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+        "nav main"
+        "footer footer";
+    min-height: 100vh;
+}
+
+h1, h2, h3 {
     font-family: 'Space Grotesk', sans-serif;
 }
-nav ul{
-    list-style: none;
-}
-nav a{
-    text-decoration: none;
-    color: rgba(231, 226, 226, 0.877); 
-    display: flex;
-    flex-direction: column;
-    border-radius: 10px;
-    padding: 10px 18px;
-    background: lch(6.87% 0.48 19.16);
-}
-nav a:hover{
-    color:#1500ff;
-}
-nav .links{
+
+
+header {
     position: fixed;
-    top: 48%;
+    top: 50%;
+    left: 24px;
+    transform: translateY(-50%);
+    z-index: 100;
+}
+
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav .links {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
-.title{
-    color:#ffffffa6;
-    position: fixed;
-    top: 39%;
-    left: 25%;
-    font-family: Space Grotesk;
+
+nav a {
+    display: block;
+    text-decoration: none;
+    color: rgba(231, 226, 226, 0.877);
+    border-radius: 10px;
+    padding: 10px 18px;
+    background: lch(6.87% 0.48 19.16);
+    white-space: nowrap;
 }
-.intro{
-    color:#ffffffe4;
-    position: fixed;
-    top: 40%;
-    left: 25%;
-    font-style: Inter;
+
+nav a:hover {
+    color: #1500ff;
 }
+
+
+.title,
+.intro,
+.self-status {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+}
+
+.title {
+    color: #ffffffa6;
+    font-family: 'Space Grotesk', sans-serif;
+    margin: 0 0 8px;
+    padding-left: 14%;
+    transform: translateY(-135px);
+}
+
+.intro {
+    color: #ffffffe4;
+    font-family: 'Inter', sans-serif;
+    justify-self: center;
+    align-self: start;
+    transform: translateX(-180px);
+    margin-top: 22vh;
+    max-width: 560px;
+}
+
+h2 {
+    font-size: 45px;
+    margin: 0 0 12px;
+    color: #ffffff;
+}
+
 .status-bar {
-  display: inline-flex;
-  align-items: center;
-  gap: 24px;
-  color: #a3a3a3;
-  padding: 10px 16px;
-  font-family: Inter;
-  font-size: 14px;
-  margin-left:-16px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+    color: #a3a3a3;
+    padding: 10px 16px;
+    font-size: 14px;
+    margin-left: -16px;
 }
 
 .status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .status::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #00c853;
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00c853;
 }
-h2{
-    font-size: 45px;
+
+.self-status {
+    color: #ffffffa6;
+    justify-self: center;
+    align-self: start;
+    transform: translateX(220px);
+    margin-top: 22vh;
 }
-.self-status{
-    color:#ffffffa6;
-    position: fixed;
-    top: 39%;
-    left: 58%;
-}
-h3{
+
+h3 {
     margin-top: -5px;
     color: #ffffffe4;
-    font-family: Inter;
-} 
-.focus-list{
+    font-family: 'Inter', sans-serif;
+}
+
+.focus-list {
     color: #ffffffed;
-    font-family: Space Grotesk;
+    font-family: 'Space Grotesk', sans-serif;
     margin-left: -20px;
 }
 
-/*tablet/smaller than desktop but bigger than mobile*/
+
+footer {
+    grid-area: footer;
+    padding: 16px 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: #a3a3a3;
+    font-size: 14px;
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+}
+
+
 @media (max-width: 1024px) {
     body {
-        padding: 24px 28px 48px;
+        display: block;
+        height: auto;
+        padding: 24px 28px 40px;
         overflow-x: hidden;
     }
 
+    header {
+        display: block;
+        padding-left: 0;
+        margin-bottom: 24px;
+    }
+
     nav .links {
-        position: static;
-        transform: none;
         flex-direction: row;
         flex-wrap: wrap;
-        margin-bottom: 24px;
+        gap: 8px;
     }
 
     .title,
     .intro,
     .self-status {
-        position: static;
+        padding-left: 0;
+        padding-right: 0;
+        justify-self: stretch;
         max-width: 100%;
-    }
-
-    .intro {
-        margin-top: 8px;
+        transform: none;
     }
 
     .self-status {
@@ -116,7 +189,6 @@ h3{
     }
 
     .status-bar {
-        flex-wrap: wrap;
         margin-left: 0;
         padding-left: 0;
         gap: 12px;
@@ -129,16 +201,18 @@ h3{
     .focus-list ul {
         padding-left: 18px;
     }
+
+    footer {
+        margin-top: 48px;
+        padding-left: 0;
+        padding-right: 0;
+    }
 }
 
-/*mobile view*/
+
 @media (max-width: 640px) {
     body {
-        padding: 18px 16px 40px;
-    }
-
-    nav .links {
-        gap: 8px;
+        padding: 18px 16px 36px;
     }
 
     nav a {

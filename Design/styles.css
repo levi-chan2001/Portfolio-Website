@@ -1,3 +1,190 @@
-body{
-    background-color: green;
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #201f1f;
+    color: #ffffffe4;
+    font-family: 'Inter', sans-serif;
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    grid-template-rows: 1fr auto;
+    grid-template-areas: "nav main" "footer footer";
+}
+
+h2, h3, .eyebrow {
+    font-family: 'Space Grotesk', sans-serif;
+    margin: 0;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    position: fixed;
+    top: 50%;
+    left: 24px;
+    transform: translateY(-50%);
+    z-index: 100;
+}
+
+
+nav .links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+nav a {
+    display: block;
+    padding: 10px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #e7e2e2e0;
+    background: lch(6.87% 0.48 19.16);
+    white-space: nowrap;
+}
+
+nav a:hover {
+    color: #1500ff;
+}
+
+.designs {
+    grid-area: main;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+.eyebrow {
+    color: #ffffffa6;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.designs2 h2 {
+    font-size: 40px;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    margin: 0;
+    color: #a3a3a3;
+    line-height: 1.5;
+}
+
+.design-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.design-card {
+    background: #141414;
+    border: 1px solid #ffffff1f;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.design-card a {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.design-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+}
+
+.design-card h3 {
+    font-size: 18px;
+    color: #fff;
+}
+
+.design-card p {
+    margin: 0;
+    color: #ffffffa6;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+footer {
+    grid-area: footer;
+    padding: 18px 24px;
+    border-top: 1px solid #ffffff1f;
+    color: #a3a3a3;
+    font-size: 14px;
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+}
+
+@media (max-width: 1024px) {
+    body {
+        display: block;
+        padding: 24px;
+        overflow-x: hidden;
+    }
+
+    header {
+        display: block;
+        padding: 0 0 24px;
+    }
+
+    nav .links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .designs {
+        max-width: none;
+        padding: 0;
+    }
+
+    footer {
+        margin-top: 40px;
+        padding-inline: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 16px;
+    }
+
+    nav a {
+        padding: 8px 14px;
+        font-size: 14px;
+    }
+
+    .designs2 h2 {
+        font-size: 32px;
+    }
+
+    .design-grid {
+        grid-template-columns: 1fr;
+    }
 }
